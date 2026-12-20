@@ -1,4 +1,4 @@
-// The list of all $147$ triples $[D,N,\text{gens}]$ in `genus_1_AL_quotients.m` 
+// The list of all $137$ triples $[D,N,\text{gens}]$ in `genus_1_AL_quotients.m` 
 // for which we do not prove whether $X_0^D(N)/W$ has a rational point.
 
 genus_1_AL_quotients_unknown_rat_pts_final := 
@@ -6,14 +6,10 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 150 }
 *], [* 6, 25,
     { 3, 50 }
-*], [* 6, 35,
-    { 10, 42 }
 *], [* 6, 49,
     { 3, 49 }
 *], [* 6, 85,
     { 2, 15, 51 }
-*], [* 6, 115,
-    { 3, 10, 46 }
 *], [* 6, 115,
     { 5, 6, 46 }
 *], [* 6, 155,
@@ -48,8 +44,6 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 90 }
 *], [* 10, 9,
     { 9, 10 }
-*], [* 10, 21,
-    { 5, 21 }
 *], [* 10, 33,
     { 2, 55 }
 *], [* 10, 39,
@@ -62,8 +56,6 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 2, 15, 51 }
 *], [* 10, 61,
     { 10, 122 }
-*], [* 10, 69,
-    { 5, 6, 46 }
 *], [* 10, 93,
     { 3, 10, 62 }
 *], [* 10, 99,
@@ -76,8 +68,6 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 2, 5, 7, 23 }
 *], [* 10, 231,
     { 2, 3, 5, 7, 11 }
-*], [* 14, 9,
-    { 2, 9 }
 *], [* 14, 25,
     { 7, 50 }
 *], [* 14, 25,
@@ -92,9 +82,7 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 2, 3, 7, 25 }
 *], [* 14, 95,
     { 2, 5, 7, 19 }
-*], [* 15, 8,
-    { 3, 5 }
-*], [* 15, 8,
+*],[* 15, 8,
     { 3, 40 }
 *], [* 15, 14,
     { 2, 5, 7 }
@@ -160,8 +148,6 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 6, 11, 14 }
 *], [* 34, 5,
     { 10, 34 }
-*], [* 34, 7,
-    { 2, 17 }
 *], [* 34, 29,
     { 2, 17, 29 }
 *], [* 35, 4,
@@ -176,8 +162,6 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 2, 5, 7, 13 }
 *], [* 38, 39,
     { 2, 3, 13, 19 }
-*], [* 39, 4,
-    { 3, 13 }
 *], [* 39, 10,
     { 2, 5, 39 }
 *], [* 39, 10,
@@ -220,8 +204,6 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 6, 106 }
 *], [* 210, 1,
     { 3, 10 }
-*], [* 210, 1,
-    { 7, 15 }
 *], [* 210, 19,
     { 6, 7, 10, 19 }
 *], [* 215, 2,
@@ -236,8 +218,6 @@ genus_1_AL_quotients_unknown_rat_pts_final :=
     { 2, 5, 7, 39 }
 *], [* 390, 7,
     { 2, 7, 13, 15 }
-*], [* 462, 1,
-    { 11, 14 }
 *], [* 510, 11,
     { 2, 3, 5, 11, 17 }
 *], [* 546, 5,
