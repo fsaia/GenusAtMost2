@@ -39,9 +39,10 @@ end function;
 WeakMWreps := function(E)
     // SetClassGroupBounds("GRH"); // required to make MW group computation reasonable for (at least)
                                 // the curve [210,1,{3,10}]
-    generators := Generators(E);
+    generators, bool_rank, bool_gens := Generators(E);
+    error if (not (bool_rank and bool_gens)), "generators not provably found";
     S := [Identity(E)];
-    for P in Generators(E) do
+    for P in generators do
         S := S cat [P+Q : Q in S];
     end for;
     return S;
@@ -94,18 +95,17 @@ unknown_rat_pts_genus_1_lacking_CM := [];
 
 // quotients for which Magma has difficulty computing (generators for) the 
 // Mordell--Weil group of the relevant twist that comes up in our method. 
-trouble_quotients := [[*210,1,{3,10}*]];
-// trouble? [* 1722, 1,{ 6, 14, 41 }*
+MW_flags := [[*210,1,{3,10}*]];
 
 load "cond_disc_list_allO.m";
 load "depth_1_CM_residue_field.m";
 print "running initial candidates checks...";
 
-for T in [T : T in genus_1_AL_quotients_unknown_rat_pts | (IsSquarefree(T[2])) and (not (T in trouble_quotients))] do 
-    print T;
-    D := T[1];
-    N := T[2];
-    gens := T[3];
+for X in [X : X in genus_1_AL_quotients_unknown_rat_pts | (IsSquarefree(X[2])) and (not (X in MW_flags))] do 
+    print X;
+    D := X[1];
+    N := X[2];
+    gens := X[3];
     W := gens_to_identifier(D*N,gens);
 
     genus_0_quotient_m0s := [m0 : m0 in HallDivisors(D*N) | (not (m0 in W)) and (quot_genus(D,N,gens_to_identifier(D*N,gens join {m0})) eq 0)];
@@ -134,13 +134,17 @@ for T in [T : T in genus_1_AL_quotients_unknown_rat_pts | (IsSquarefree(T[2])) a
         // iso class of the quotient elliptic curve
         Jac_ref := Explode([J[4] : J in genus_1_AL_quotient_jacobian_isomorphism_classes | [*D,N,W*] eq [*J[1],J[2],gens_to_identifier(J[1]*J[2],J[3])*]]);
 
-        H := non_elliptic_eqn_candidates(Jac_ref,d);
-        
-        if #H eq 0 then 
-            Append(~genus_1_AL_quotients_rat_pts_by_non_elliptic_test,[*D,N,gens*]);
-        else
-            Append(~unknown_rat_pts_genus_1_equation_not_determined_initial,[*D,N,gens,H*]);
-        end if; 
+        try 
+            H := non_elliptic_eqn_candidates(Jac_ref,d);
+            
+            if #H eq 0 then 
+                Append(~genus_1_AL_quotients_rat_pts_by_non_elliptic_test,[*D,N,gens*]);
+            else
+                Append(~unknown_rat_pts_genus_1_equation_not_determined_initial,[*D,N,gens,H*]);
+            end if; 
+        catch e
+            Append(~MW_flags,X);
+        end try;
 
     else
         Append(~unknown_rat_pts_genus_1_lacking_CM,[*D,N,gens*]);
@@ -356,6 +360,20 @@ depth_1_has_real_points := function(D,N,m)
     return real_points_check;
 end function; 
 
+// X_0^D(N)/W has real points iff some depth-1 quotient has real points
+quotient_has_real_points := function(D,N,W)
+    if D eq 1 then 
+        return true;
+    else 
+        for m in [m : m in W | m gt 1] do
+            if depth_1_has_real_points(D,N,m) then
+                return true;
+            end if;
+        end for;
+        return false;
+    end if;
+end function;
+
 _<x> := PolynomialRing(Rationals());
 // hypell_has_real_pts : given a polynomial f over Q corresponding to the curve H: y^2 = f(x), 
 // returns true if H has real points and false otherwise 
@@ -380,31 +398,16 @@ for X in unknown_rat_pts_genus_1_equation_not_determined_local_pts do
     D := X[1];
     N := X[2];
     gens := X[3];
+    W := gens_to_identifier(D*N,gens);
     H := X[4];
 
-    if #gens eq 1 then 
-        // in this case, Ogg's criterion tells us whether X has real points
-        has_real_pts := depth_1_has_real_points(D,N,Setseq(gens)[1]);
-        for h in H do 
-            if hypell_has_real_pts(h) ne has_real_pts then 
-                Exclude(~H,h);
-            end if; 
-        end for; 
-    else 
-        W := gens_to_identifier(D*N,gens);
-        // we check if there is some w_m in W so that X_0^D(N)/<w_m> has real points by Ogg's
-        // criterion, which implies X has real points 
-        for m in [m : m in W | m gt 1] do 
-            if depth_1_has_real_points(D,N,m) then 
-                for h in H do 
-                    if not (hypell_has_real_pts(h)) then 
-                        Exclude(~H,h); 
-                    end if;  
-                end for; 
-                break;
-            end if; 
-        end for;
-    end if;
+    // Ogg's criterion tells us whether X has real points
+    has_real_pts := quotient_has_real_points(D,N,W);
+    for h in H do 
+        if hypell_has_real_pts(h) ne has_real_pts then 
+            Exclude(~H,h);
+        end if; 
+    end for; 
 
     if #H eq 0 then 
         Append(~genus_1_AL_quotients_rat_pts_by_non_elliptic_test,[*D,N,gens*]);
@@ -423,6 +426,7 @@ print ";";
 UnsetOutputFile();
 
 SetOutputFile("unknown_rat_pts_genus_1_equation_not_determined_real_pts.m");
+print "_<x> := PolynomialRing(Rationals());";
 print "unknown_rat_pts_genus_1_equation_not_determined_real_pts := ";
 print unknown_rat_pts_genus_1_equation_not_determined_real_pts;
 print ";";

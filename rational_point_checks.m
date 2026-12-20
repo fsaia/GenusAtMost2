@@ -329,20 +329,35 @@ depth_1_has_real_points := function(D,N,m)
     return real_points_check;
 end function; 
 
+// X_0^D(N)/W has real points iff some depth-1 quotient has real points
+quotient_has_real_points := function(D,N,W)
+    if D eq 1 then 
+        return true;
+    else 
+        for m in [m : m in W | m gt 1] do
+            if depth_1_has_real_points(D,N,m) then
+                return true;
+            end if;
+        end for;
+        return false;
+    end if;
+end function;
 
-"checking local obstructions over reals for depth 1 quotients...";
 
-for triple in [triple : triple in genus_0_AL_quotients | (#triple[3] eq 1) and (not (triple in genus_0_AL_quotients_no_rat_pts))] do 
-    if not (depth_1_has_real_points(triple[1],triple[2],Setseq(triple[3])[1])) then 
+"checking local obstructions over reals...";
+
+for triple in [triple : triple in genus_0_AL_quotients | not (triple in genus_0_AL_quotients_no_rat_pts)] do 
+    if not quotient_has_real_points(triple[1],triple[2],gens_to_identifier(triple[1]*triple[2],triple[3])) then 
         Append(~genus_0_AL_quotients_no_rat_pts,triple);
     end if; 
 end for; 
 
-for triple in [triple : triple in genus_1_AL_quotients | (#triple[3] eq 1) and (not (triple in genus_1_AL_quotients_no_rat_pts))] do 
-    if not (depth_1_has_real_points(triple[1],triple[2],Setseq(triple[3])[1])) then 
+for triple in [triple : triple in genus_1_AL_quotients | not (triple in genus_1_AL_quotients_no_rat_pts)] do 
+    if not quotient_has_real_points(triple[1],triple[2],gens_to_identifier(triple[1]*triple[2],triple[3])) then 
         Append(~genus_1_AL_quotients_no_rat_pts,triple);
     end if; 
 end for; 
+
 
 // sanity checks
 errors_0 := [triple : triple in genus_0_AL_quotients | (triple in genus_0_AL_quotients_rat_pts) and (triple in genus_0_AL_quotients_no_rat_pts)];
@@ -356,29 +371,14 @@ genus_0_AL_quotients_unknown_rat_pts := [triple : triple in genus_0_AL_quotients
 
 
 // Hasse Minkowski check in genus 0:
-// If g(X_0^D(N)/W) = 0, N = 1, and 2 divides D, then if we can find a w_m in W so that 
-// X_0^D(N)/w_m has real points (by Ogg's criterion) then we know that X_0^D(N)/W has points
-// everywhere locally (because the reduction over F_p is a smooth conic for all p not dividing D, and then
-// we use Hensel), and hence by Hasse--Minkowski X_0^D(N)/W has a rational point
+// If g(X_0^D(N)/W) = 0, N = 1, and 2 divides D, then we know that X_0^D(N)/W has points
+// everywhere locally (because the reduction over F_p is a smooth conic for all p not dividing D
+// and has real points, and then we use Hensel), and hence by Hasse--Minkowski X_0^D(N)/W has 
+// a rational point
 genus_0_AL_quotients_rat_pts_by_HM := [];
 
 for triple in [triple : triple in genus_0_AL_quotients_unknown_rat_pts | (triple[2] eq 1) and (triple[1] mod 2 eq 0)] do
-    D := triple[1];
-    N := triple[2];
-    gens := triple[3];
-    W := gens_to_identifier(D*N,gens);
-
-    real_points_check := false;
-    for m in [m : m in W | m gt 1] do
-        if depth_1_has_real_points(D,N,m) then 
-            real_points_check := true;
-            break;
-        end if;
-    end for; 
-
-    if real_points_check then 
-        Append(~genus_0_AL_quotients_rat_pts_by_HM,triple);
-    end if; 
+    Append(~genus_0_AL_quotients_rat_pts_by_HM,triple);
 end for; 
 
 for triple in genus_0_AL_quotients_rat_pts_by_HM do

@@ -14,14 +14,14 @@ non_elliptic_genus_1_equation_not_determined_v4 := [];
 // print "non_elliptic_genus_1_equation_not_determined_fixed_pt_fields := [";
 // UnsetOutputFile();
 
-skipped_indices := [51,52];
-start_index := 54; 
+skipped_indices := [47,48];
+start_index := 1; 
 c := start_index-1;
 
-for X in [X : X in non_elliptic_genus_1_equation_not_determined_real_points | Index(non_elliptic_genus_1_equation_not_determined_real_points,X) eq 52] do  
+for X in [X : X in non_elliptic_genus_1_equation_not_determined_real_points | (Index(non_elliptic_genus_1_equation_not_determined_real_points,X) ge start_index) and (not (Index(non_elliptic_genus_1_equation_not_determined_real_points,X) in skipped_indices))] do  
     step_start_time := Cputime();
     c := c+1;
-    print "step out of 54: ", c;
+    print "index out of 50: ", c;
     print X;
 
     D := X[1];
@@ -115,15 +115,16 @@ for X in [X : X in non_elliptic_genus_1_equation_not_determined_real_points | In
                     // we try using the function depth_1_CM_residue_field
                     // based on Corollary 5.14 of GR06. The reason this might return
                     // an error is due to lack of implementation of complex conjugation
-                    // for ring class fields of 
+                    // for ring class fields
                     print "trying res fld comp for m = ", m; 
                     try 
                         Km := depth_1_CM_residue_field(D,N,m,d_K,f);
-                        Kmdeg := Degree(Km);
+                        Nm, _ := NormalClosure(Km);
+                        Nmdeg := Degree(Km);
 
-                        if Kmdeg lt Kdeg then 
-                            K := Km;
-                            Kdeg := Kmdeg;
+                        if Nmdeg lt Kdeg then 
+                            K := Nm;
+                            Kdeg := Nmdeg;
 
                             if Kdeg eq least_possible_Kdeg then 
                                 print "lowered degree of Km";

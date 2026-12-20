@@ -9,23 +9,22 @@ load "genus_0_AL_quotients_rat_pts.m";
 load "AL_identifiers.m";
 load "depth_1_CM_residue_field.m";
 
-// SetOutputFile("genus_1_AL_quotients_rat_pts_by_non_elliptic_test_fixed_pt_fld.m");
-// print "genus_1_AL_quotients_rat_pts_by_non_elliptic_test_fixed_pt_fld := [";
-// UnsetOutputFile();
+SetOutputFile("genus_1_AL_quotients_rat_pts_by_non_elliptic_test_fixed_pt_fld.m");
+print "genus_1_AL_quotients_rat_pts_by_non_elliptic_test_fixed_pt_fld := [";
+UnsetOutputFile();
 
-// SetOutputFile("unknown_rat_pts_genus_1_equation_not_determined_final.m");
-// print "unknown_rat_pts_genus_1_equation_not_determined_final := [";
-// UnsetOutputFile();
+SetOutputFile("unknown_rat_pts_genus_1_equation_not_determined_final.m");
+print "unknown_rat_pts_genus_1_equation_not_determined_final := [";
+UnsetOutputFile();
 
-skipped_indices := [3];
-start_index := 4; 
+skipped_indices := [2,3,6,8,9,10,11,12,18,20,24,27,30,31,32,33,34]; // indices where the computations are too long
+start_index := 1; 
 c := start_index-1;
 
-
-for X in [X : X in unknown_rat_pts_genus_1_equation_not_determined_real_pts | Index(unknown_rat_pts_genus_1_equation_not_determined_real_pts,X) ge start_index] do 
+for X in [X : X in unknown_rat_pts_genus_1_equation_not_determined_real_pts | (Index(unknown_rat_pts_genus_1_equation_not_determined_real_pts,X) ge start_index) and (not (Index(unknown_rat_pts_genus_1_equation_not_determined_real_pts,X) in skipped_indices))] do 
     step_start_time := Cputime();
     c := c+1;
-    print "step out of 40: ", c;
+    print "index of step out of 40: ", c;
     print X; 
 
     D := X[1];
@@ -111,31 +110,34 @@ for X in [X : X in unknown_rat_pts_genus_1_equation_not_determined_real_pts | In
                 least_possible_Kdeg := ExactQuotient(Kdeg,4);
             end if; 
 
-            print "checking order: ", order;
-            for m in [m : m in W | m gt 1] do 
-                // we try using the function depth_1_CM_residue_field
-                // based on Corollary 5.14 of GR06. The reason this might return
-                // an error is due to lack of implementation of complex conjugation
-                // for ring class fields of 
-                print "trying res fld comp for m = ", m; 
-                try 
-                    Km := depth_1_CM_residue_field(D,N,m,d_K,f);
-                    Kmdeg := Degree(Km);
+            if ClassNumber(f^2*d_K) lt 16 then 
+                print "checking order: ", order;
+                for m in [m : m in W | m gt 1] do 
+                    // we try using the function depth_1_CM_residue_field
+                    // based on Corollary 5.14 of GR06. The reason this might return
+                    // an error is due to lack of implementation of complex conjugation
+                    // for ring class fields of 
+                    print "trying res fld comp for m = ", m; 
+                    try 
+                        Km := depth_1_CM_residue_field(D,N,m,d_K,f);
+                        Nm, _ := NormalClosure(Km);
+                        Nmdeg := Degree(Km);
 
-                    if Kmdeg lt Kdeg then 
-                        K := Km;
-                        Kdeg := Kmdeg;
+                        if Nmdeg lt Kdeg then 
+                            K := Nm;
+                            Kdeg := Nmdeg;
 
-                        if Kdeg eq least_possible_Kdeg then 
-                            print "lowered degree of Km";
-                            break;
-                        end if;
-                    end if; 
-                catch e
-                    continue;
-                end try;
+                            if Kdeg eq least_possible_Kdeg then 
+                                print "lowered degree of Km";
+                                break;
+                            end if;
+                        end if; 
+                    catch e
+                        continue;
+                    end try;
 
-            end for; 
+                end for; 
+            end if;
 
             print "taking compositum";
             // compositing L with a field containing the residue field of each CM point by the 

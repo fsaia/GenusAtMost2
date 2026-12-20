@@ -1466,8 +1466,7 @@ genus_1_AL_quotient_jacobian_isomorphism_classes :=  [ [* 6, 5,
     "21a5"
 *], [* 21, 5,
     { 3, 7 },
-    "105a1" // 105a1 is correct; we determined the equation for the  
-                         // non-elliptic genus 1 cover X_0^{21}(5)/<w_21>
+    "105a3" // 105a3 is correct; we determine this using the Kodaira symbol at 5
 *], [* 21, 5,
     { 3, 35 },
     "21a3"

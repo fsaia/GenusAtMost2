@@ -1,8 +1,7 @@
-// The list of all $48$ triples $[D,N,\text{gens}]$ in `genus_0_AL_quotients.m` for 
+// The list of all $45$ triples $[D,N,\text{gens}]$ in `genus_0_AL_quotients.m` for 
 // which we do not prove whether $X_0^D(N)/W$ has a rational point.
 
-genus_0_AL_quotients_unknown_rat_pts :=  [ 
-     [* 6, 25,
+genus_0_AL_quotients_unknown_rat_pts :=  [ [* 6, 25,
     { 2, 75 }
 *], [* 6, 25,
     { 6, 25 }
@@ -50,16 +49,12 @@ genus_0_AL_quotients_unknown_rat_pts :=  [
     { 3, 13, 14 }
 *], [* 15, 8,
     { 8, 15 }
-*], [* 15, 8,
-    { 15, 24 }
 *], [* 15, 14,
     { 6, 7, 10 }
 *], [* 15, 22,
     { 3, 10, 22 }
 *], [* 15, 34,
     { 2, 15, 17 }
-*], [* 21, 4,
-    { 4, 7 }
 *], [* 21, 4,
     { 7, 12 }
 *], [* 21, 10,
@@ -82,8 +77,6 @@ genus_0_AL_quotients_unknown_rat_pts :=  [
     { 2, 15, 21 }
 *], [* 39, 4,
     { 4, 39 }
-*], [* 39, 4,
-    { 12, 39 }
 *], [* 51, 2,
     { 6, 34 }
 *], [* 51, 5,
